@@ -450,6 +450,10 @@ body.on-card footer { margin-top: max(4rem, calc(200 * var(--s))); }
   @keyframes mic-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(176, 58, 72, 0.55); } 50% { box-shadow: 0 0 0 0.55rem rgba(176, 58, 72, 0); } }
 }
 .note-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; flex: none; }
+.note-tip { margin: 0 max(1rem, calc(26 * var(--s))) var(--n15); padding: 0.85rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; background: var(--press-bg); color: #111111; border: 2px solid var(--press-line); border-radius: 12px; flex: none; }
+.note-tip p { flex: 1 1 14rem; margin: 0; font-size: max(0.95rem, calc(19 * var(--s))); line-height: 1.35; }
+.note-tip .pill.solid { background: #111111; color: #ffffff; border-color: #111111; }
+.note.is-open .note-tip { margin-top: var(--n20); }
 .note-msg { flex: 1 1 9rem; margin: 0; color: var(--muted); font-size: max(0.9rem, calc(17 * var(--s))); }
 .note-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .pill { min-height: 2.75rem; padding: 0.4rem 1.25rem; border: 2px solid var(--fg); border-radius: 999px; background: transparent; cursor: pointer; font-size: max(0.95rem, calc(18 * var(--s))); font-weight: 500; }
@@ -1294,12 +1298,16 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
   };
   var CHECK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
   var XMARK = '<path d="M6 6l12 12M18 6L6 18"/>';
-  /* Each reference card's list (by example name) and the note are one shared record. It is saved in this browser as you go (see Keep A Note), so it is still there when you come back. */
+  /* Each reference card's list (by example name) and the note are one shared record. It is kept for as long as this browser tab is open:
+     it survives refreshing and moving between cards, and is cleared when the tab is closed (so the next person on a shared computer starts fresh). */
   var NOTE_KEY = "itr-keep-a-note-v1";
-  var store = { picks: {}, html: "", wideOpen: true, sec: {} };
+  var store = { picks: {}, html: "", wideOpen: true, sec: {}, tipSeen: false };
   var canSave = true;
+  var tabStore = null;
+  try { tabStore = window.sessionStorage; tabStore.getItem(NOTE_KEY); } catch (e) { tabStore = null; canSave = false; }
+  try { localStorage.removeItem(NOTE_KEY); /* earlier versions kept the note after the tab closed; remove that copy */ } catch (e) {}
   try {
-    var saved = JSON.parse(localStorage.getItem(NOTE_KEY) || "null");
+    var saved = JSON.parse(tabStore.getItem(NOTE_KEY) || "null");
     if (saved && typeof saved === "object") {
       if (saved.picks && typeof saved.picks === "object") Object.keys(saved.picks).forEach(function (k) {
         if (Array.isArray(saved.picks[k])) store.picks[k] = saved.picks[k].filter(function (x) { return typeof x === "string"; });
@@ -1307,6 +1315,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       if (typeof saved.html === "string") store.html = saved.html;
       store.wideOpen = saved.wideOpen !== false;
       if (saved.sec && typeof saved.sec === "object") store.sec = saved.sec;
+      store.tipSeen = !!saved.tipSeen;
     }
   } catch (e) { canSave = false; }
   var picks = store.picks;
@@ -1564,14 +1573,45 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       h("p", { class: "note-lbl", id: "note-lbl" }, "Note"),
       h("div", { class: "note-box" }, ed, h("div", { class: "note-tools" }, fmtBar, mic)),
       h("div", { class: "note-foot" }, noteMsg, h("div", { class: "note-acts" }, dlBtn, cpBtn))));
-  var noteEl = h("aside", { class: "note", "aria-labelledby": "note-title" }, noteHead, noteBody);
+  /* The first time a note or pick is added, a heads-up appears in the note: closing the tab clears it. */
+  var tipOk = h("button", { type: "button", class: "pill solid" }, "Got It");
+  var noteTip = h("div", { class: "note-tip", hidden: true },
+    h("p", null, h("strong", null, "Heads up: "), "Your note is only kept while this tab is open. If you close this tab, the note will be gone. Make sure to copy or download your note before closing."),
+    tipOk);
+  var noteEl = h("aside", { class: "note", "aria-labelledby": "note-title" }, noteHead, noteTip, noteBody);
+  function hasContent() {
+    return !!ed.textContent.trim() || Object.keys(picks).some(function (k) { return picks[k] && picks[k].length; });
+  }
+  /* Shown until "Got It" is pressed (once per tab) */
+  function maybeTip(quiet) {
+    if (store.tipSeen || !hasContent() || !noteTip.hidden) return;
+    noteTip.hidden = false;
+    measureBar();
+    if (quiet) return;
+    statusEl.textContent = "Heads up: your note is only kept while this tab is open. Copy or download it before closing the tab.";
+    measureBar();
+  }
+  tipOk.addEventListener("click", function () {
+    var hadFocus = noteTip.contains(document.activeElement);
+    store.tipSeen = true;
+    saveSoon();
+    noteTip.hidden = true;
+    measureBar();
+    if (hadFocus) noteTog.focus();
+  });
+  /* If there's anything in the note, the browser asks before the tab is closed. (Browsers show their own wording here, not ours.) */
+  window.addEventListener("beforeunload", function (e) {
+    if (!hasContent()) return;
+    e.preventDefault();
+    e.returnValue = "";
+  });
   var scrim = h("div", { class: "note-scrim", hidden: true });
   /* The squiggly outline of the note box (see .note-box::before) */
   document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="note-squiggle" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
   var dock = h("div", { class: "note-dock" });
   document.body.append(scrim, dock);
 
-  function defaultMsg() { return recOn ? "Listening. Press the microphone again to stop." : canSave ? "Notes save as you type." : "Your note is kept while this page is open."; }
+  function defaultMsg() { return recOn ? "Listening. Press the microphone again to stop." : canSave ? "Kept until you close this tab." : "Your note is kept while this page is open."; }
   function flash(msg) {
     noteMsg.textContent = msg;
     statusEl.textContent = msg;
@@ -1583,7 +1623,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
   function saveNow() {
     clearTimeout(saveT);
     if (!canSave) return;
-    try { localStorage.setItem(NOTE_KEY, JSON.stringify({ picks: picks, html: ed.innerHTML, wideOpen: store.wideOpen, sec: store.sec })); }
+    try { tabStore.setItem(NOTE_KEY, JSON.stringify({ picks: picks, html: ed.innerHTML, wideOpen: store.wideOpen, sec: store.sec, tipSeen: store.tipSeen })); }
     catch (e) { canSave = false; noteMsg.textContent = defaultMsg(); }
   }
   function saveSoon() { clearTimeout(saveT); saveT = setTimeout(saveNow, 300); }
@@ -1684,6 +1724,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     adding = null;
     renderRefs();
     placeNote();
+    maybeTip(true);
   }
   function noteUnmount() {
     if (!onCard) return;
@@ -1710,6 +1751,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
   }
   function noteChanged(k, fromPage) {
     saveSoon();
+    maybeTip();
     if (!rendering) renderRefs();
     if (!fromPage && refSync && refSync.id === k) refSync.fn();
   }
@@ -1801,7 +1843,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
   /* ----- The note itself ----- */
   try { document.execCommand("defaultParagraphSeparator", false, "div"); } catch (e) {}
   function checkEmpty() { ed.classList.toggle("is-empty", !ed.textContent.trim() && !ed.querySelector("li")); }
-  function edChanged() { checkEmpty(); updateFmt(); saveSoon(); }
+  function edChanged() { checkEmpty(); updateFmt(); saveSoon(); maybeTip(); }
   checkEmpty();
   function endRange() {
     var r = document.createRange();
@@ -2027,7 +2069,9 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     ed.innerHTML = "";
     lastRange = null;
     checkEmpty();
-    try { localStorage.removeItem(NOTE_KEY); } catch (e) {}
+    store.tipSeen = false;
+    noteTip.hidden = true;
+    try { tabStore.removeItem(NOTE_KEY); } catch (e) {}
     toast.textContent = "Note cleared. Ready for the next session.";
     toast.hidden = false;
     statusEl.textContent = toast.textContent;
