@@ -187,6 +187,7 @@ svg { display: block; flex: none; }
 .tl a:hover { text-decoration-thickness: 2px; }
 .sub, .choose-label { display: block; font-weight: 400; font-size: max(1rem, calc(18 * var(--s))); line-height: 1.28; color: var(--on-color-muted); }
 .choose { display: grid; gap: 0.6rem; margin-top: 0.3rem; }
+.choose-hint { margin-top: 0.6rem; }
 .more { display: block; width: 100%; min-height: 2.75rem; padding: 0.4rem 0 0.4rem 1.75rem; margin: 0; background: none; border: 0; border-radius: 6px; color: inherit; font: inherit; font-weight: 600; font-size: max(1rem, calc(20 * var(--s))); line-height: 1.3; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; cursor: pointer; }
 .more:hover { text-decoration-thickness: 2px; }
 .rc:not(.is-open) { cursor: pointer; }
@@ -619,7 +620,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
         { t: "List the mismatches between the person and their environment." }
       ],
       materials: "Note-taking supplies.",
-      tips: "There is no single right way to make the map, so use whatever format suits your process. Do this after you've learned about the person's challenges, supports, successes, and motivations."
+      tips: "There is no single right way to make the map, so use whatever format suits your process. Do this after you've learned about the person's challenges, supports, successes, and motivations. Coming from Interaction Diary? Choose someone you know, or someone you can talk to, whose situation matches the mismatches you observed."
     },
     "interaction-diary": {
       purpose: "To observe people closely and spark ideas for inclusive design.",
@@ -726,7 +727,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       people: "Optional (interview)",
       steps: [
         { id: "computer-trust", sub: "Optional" },
-        { choose: [{ id: "interaction-diary", sub: "Field Study" }, { id: "persona-spectrum", sub: "User Interview" }] },
+        { choose: [{ id: "interaction-diary", sub: "Field Study" }, { id: "persona-spectrum", sub: "User Interview" }], hint: "Pick one. If you can talk with someone who has a permanent limitation, choose Persona Spectrum. If you can't, choose Interaction Diary." },
         { id: "persona-network" },
         { id: "mismatch-1", also: "mismatch-2", label: "Mismatch To Solution I & II" }
       ], rest: ["evaluate-tech", "design-micro", "lofi-prototype", "simulations", "context-match", "situational"], more: 6, start: "computer-trust" },
@@ -915,7 +916,8 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       return h("li", null, h("span", { class: "choose-label" }, "Choose between:"),
         h("ul", { class: "choose" }, s.choose.map(function (o) {
           return h("li", null, stepLink(o), o.sub ? h("span", { class: "sub" }, o.sub) : null);
-        })));
+        })),
+        s.hint ? h("span", { class: "sub choose-hint" }, s.hint) : null);
     }
     return h("li", null, stepLink(s), s.sub ? h("span", { class: "sub" }, s.sub) : null);
   }
