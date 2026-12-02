@@ -575,7 +575,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     "design-micro": { name: "Design A Microinteraction", stage: "ideate", redesigned: true },
     "evaluate-tech": { name: "Evaluate Technology's Role", stage: "ideate", summary: "Check whether the technology you chose is the simplest or most fitting for the goal.", need: "An existing design, concept, or prototype.", who: "Not stated on the original card." },
     "lofi-prototype": { name: "Low-Fidelity Prototype", stage: "iterate", redesigned: true },
-    "simulations": { name: "Simulations", stage: "iterate", summary: "Recreate a temporary or situational limitation yourself and walk through your design.", need: "Your sequence of steps and a prototype.", who: "Solo." },
+    "simulations": { name: "Simulations", stage: "iterate", summary: "Recreate a temporary or situational limitation yourself and walk through your design.", need: "Your sequence of steps and a prototype at any level of fidelity.", who: "Solo." },
     "context-match": { name: "Context And Capability Match", stage: "optimize", summary: "Combine a context with a limitation and see how your solution adapts.", need: "Your solution or scenario.", who: "Not stated on the original card, which says to allow plenty of time." },
     "situational": { name: "Situational Adaptation", stage: "optimize", summary: "Combine physical, social, and time-of-day contexts and list the limits your product hits.", need: "Your solution.", who: "Not stated on the original card." },
 
@@ -680,15 +680,13 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     "simulations": {
       purpose: "To find ways to improve your solution by simulating temporary and situational limitations.",
       steps: [
-        { t: "List the sequence of steps a user takes in your solution." },
+        { t: "List the sequence of steps a user takes in your design." },
         { t: "Pick one limitation from the {{limits|Temporary/Situational Limit card}}." },
-        { t: "Recreate that limitation for yourself." },
-        { t: "Walk through the steps you listed in step 1." },
+        { t: "Walk through the steps you listed in step 1 while recreating the limitation you chose." },
         { t: "Note what could be improved." },
         { t: "Adjust your design." },
         { t: "Repeat with the other limitations on the card." }
       ],
-      materials: "A prototype at any level of fidelity.",
       record: "Note what you changed and why before you change it.",
       tips: "Build low- to medium-fidelity prototypes. Think about the full range of the {{persona-spectrum-ref|Persona Spectrum}}, and what is appropriate physically, environmentally, and socially for the people involved."
     },
