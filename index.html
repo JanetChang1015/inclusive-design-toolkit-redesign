@@ -2,7 +2,7 @@
 <title>Inclusive Design Pathfinder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Caveat+Brush&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Caveat+Brush&display=swap">
 <style>
 /* Layout: Home = "Where Are You Now?" (intro cell + five route cards that open into a full-width path) then "Pick The Card You Need" (intro cell + all 20 cards). Card page = one card at a time (placeholder until the card designs arrive).
    Colors are tokens on :root so the palette can be swapped in one place. */
@@ -246,6 +246,8 @@ body.on-card footer { margin-top: max(4rem, calc(200 * var(--s))); }
 @media (min-width: 60rem) { .cols { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-areas: "left right" "bottom right"; grid-template-rows: auto 1fr; align-items: start; } .left { grid-area: left; } .right { grid-area: right; } .bottom { grid-area: bottom; } }
 .left, .right, .bottom { display: grid; gap: var(--sec); align-content: start; min-width: 0; }
 .blk h2 { font-size: var(--t-body); line-height: 1.3; font-weight: 700; margin: 0 0 5px; }
+/* Section headings on cards: 30, extra bold, so they stand out from the body text */
+.blk h2.sec-h, .path .path-panel h2 { font-size: max(1.35rem, calc(30 * var(--s))); line-height: 1.3; font-weight: 800; margin: 0 0 max(0.4rem, calc(10 * var(--s))); }
 .blk p { font-size: var(--t-body); line-height: 1.3; font-weight: 500; }
 .blk p + p { margin-top: 0.75rem; }
 
@@ -269,7 +271,6 @@ body.on-card footer { margin-top: max(4rem, calc(200 * var(--s))); }
 .group-board .gb-text p { font-size: var(--t-body); line-height: 1.3; max-width: 46em; }
 .gb-act { display: grid; gap: 0.6rem; justify-items: start; }
 .gb-copy { color: var(--muted); font-size: max(0.95rem, calc(19 * var(--s))); line-height: 1.35; }
-.fig-mat { display: grid; gap: 0.5rem; justify-items: start; margin-top: 0.75rem; }
 @media (min-width: 60rem) { .group-board { grid-template-columns: minmax(0, 1fr) auto; } .gb-act { max-width: 24rem; } }
 
 .tips { background: var(--tips-bg); color: var(--tips-fg); border-radius: 34px 22px 38px 26px / 24px 36px 22px 34px; padding: max(1.25rem, calc(40 * var(--s))) max(1.25rem, calc(30 * var(--s))); }
@@ -566,7 +567,6 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
 (function () {
   var ORIGINAL = "https://inclusive.microsoft.design/articles/inclusive-activity-cards";
   var FIGJAM = "https://www.figma.com/board/mu26HeIoRfcoDpMtlopjiV/Microsoft-Inclusive-Design-Toolkit?node-id=577-168&t=Eo5zVcUaHV6GAeHo-1";
-  var EXT_ARROW = '<path d="M7 17L17 7M9 7h8v8"/>';
   /* The brief says "hover". Hover-to-open moves the layout under the pointer and does not work for keyboard or touch, so the default is click, Enter, Space and tap. Set to true to also open on hover (mouse users only, after a short pause). */
   var HOVER_OPEN = false;
 
@@ -1169,9 +1169,9 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
 
     if (REFS[id]) {
       var rc = REFS[id];
-      left.append(h("div", { class: "blk" }, h("h2", null, "Purpose"), h("p", null, rc.purpose || c.summary)));
-      left.append(h("div", { class: "blk" }, h("h2", null, "You Will Need"), h("p", null, rc.need)));
-      right.append(h("div", { class: "blk mat" }, h("h2", null, "Materials"), h("p", null, "Note-taking supplies.")));
+      left.append(h("div", { class: "blk" }, h("h2", { class: "sec-h" }, "Purpose"), h("p", null, rc.purpose || c.summary)));
+      left.append(h("div", { class: "blk" }, h("h2", { class: "sec-h" }, "You Will Need"), h("p", null, rc.need)));
+      right.append(h("div", { class: "blk mat" }, h("h2", { class: "sec-h" }, "Materials"), h("p", null, "Note-taking supplies.")));
       bottom.append(h("div", { class: "blk" }, h("h2", null, "A Starting Point, Not A Full List"), h("p", null, REF_START)));
     } else if (c.ref) {
       left.append(h("div", { class: "blk" }, h("h2", null, "What it is"), h("p", null, c.summary)));
@@ -1179,30 +1179,29 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
         h("a", { href: ORIGINAL, target: "_blank", rel: "noopener" }, "Microsoft's page"), " (opens in a new tab)."));
     } else {
       var d = REDESIGNED[id] || ORIG[id];
-      left.append(h("div", { class: "blk" }, h("h2", null, "Purpose"), h("p", null, d.purpose)));
+      left.append(h("div", { class: "blk" }, h("h2", { class: "sec-h" }, "Purpose"), h("p", null, d.purpose)));
       /* No "You Will Need" section when the card needs nothing */
       var needText = d.need || c.need;
-      if (needText) left.append(h("div", { class: "blk" }, h("h2", null, "You Will Need"), h("p", null, needText)));
+      if (needText) left.append(h("div", { class: "blk" }, h("h2", { class: "sec-h" }, "You Will Need"), h("p", null, needText)));
+      /* Group activities: the FigJam template, right after You Will Need */
+      if (/group/i.test(meta.people || "")) left.append(h("div", { class: "blk" },
+        h("h2", { class: "sec-h" }, "Working As A Group?"),
+        h("p", null, "Use our ready-made FigJam template to work through this activity together. Make your own copy first: in FigJam, choose Duplicate to your drafts."),
+        h("a", { class: "change", href: FIGJAM, target: "_blank", rel: "noopener" }, "Open FigJam Template", h("span", { class: "sr" }, " (opens in a new tab)"),
+          h("span", { class: "circ", "aria-hidden": "true" }, svg(ARROW_R, 18)))));
       var ol = h("ol", { class: "steps-ol" });
       d.steps.forEach(function (st) {
         var li = h("li", null, richText(st.t, routeId));
         if (st.sub) li.append(h("ul", null, st.sub.map(function (x) { return h("li", null, richText(x, routeId)); })));
         ol.append(li);
       });
-      var ins = h("div", { class: "blk" }, h("h2", null, "Instructions"), ol);
+      var ins = h("div", { class: "blk" }, h("h2", { class: "sec-h" }, "Instructions"), ol);
       if (d.record) ins.append(h("p", { class: "record" }, h("strong", null, "Keep A Record"), d.record + " Capture it now, while you still remember the options."));
       bottom.append(ins);
       cols.classList.add("act");
       var hasRefs = meta.refs && meta.refs.length;
-      /* Group activities also get the FigJam group board */
-      var isGroup = /group/i.test(meta.people || "");
-      if (d.materials || hasRefs || isGroup) {
-        var mat = h("div", { class: "blk mat" }, h("h2", null, "Materials"), d.materials ? h("p", null, d.materials) : null, hasRefs ? refButtons(meta.refs, routeId) : null);
-        if (isGroup) mat.append(h("div", { class: "fig-mat" },
-          h("a", { class: "refbtn", href: FIGJAM, target: "_blank", rel: "noopener" }, phIcon(), "FigJam Group Board", h("span", { class: "sr" }, " (opens FigJam in a new tab)"),
-            h("span", { class: "circ", "aria-hidden": "true" }, svg(EXT_ARROW, 20))),
-          h("p", { class: "gb-copy" }, "Working as a group? Make your own copy first: in FigJam, choose Duplicate to your drafts.")));
-        right.append(mat);
+      if (d.materials || hasRefs) {
+        right.append(h("div", { class: "blk mat" }, h("h2", { class: "sec-h" }, "Materials"), d.materials ? h("p", null, d.materials) : null, hasRefs ? refButtons(meta.refs, routeId) : null));
       }
       if (d.tips) right.append(h("div", { class: "tips" }, h("h2", null, "Tips"), h("p", null, richText(d.tips, routeId))));
       /* On wide screens the open note sits in this column, under Tips */
