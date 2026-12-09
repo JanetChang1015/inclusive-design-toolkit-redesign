@@ -323,6 +323,22 @@ body.on-card footer { margin-top: max(4rem, calc(200 * var(--s))); }
 .sec-label { font-size: var(--t-body); line-height: 1.3; font-weight: 700; margin: 0 0 var(--gap); }
 .mm-img { display: block; background: var(--ph); width: 100%; height: max(7rem, calc(179 * var(--s))); }
 .mm-rows { border-top: 1px solid var(--line); }
+/* Drawings in the example tiles. They have see-through backgrounds; in dark mode they sit on a light square so the black lines stay visible. */
+:root { --pic-bg: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pic-bg: #fffbf1; } }
+:root[data-theme="dark"] { --pic-bg: #fffbf1; }
+.has-pic { display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--pic-bg) !important; }
+.has-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Examples of Mismatch: three pictures per row */
+.mx-row { grid-template-columns: minmax(0, 1fr) minmax(0, max(18rem, calc(840 * var(--s)))); }
+.mx-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: end; }
+.mx-pic, .mx-mid { display: grid; gap: 0.5rem; justify-items: center; text-align: center; }
+.mx-tile { display: block; width: 100%; aspect-ratio: 3 / 4; background: var(--ph); border-radius: 10px; }
+.mx-name { font-size: max(1rem, calc(22 * var(--s))); line-height: 1.3; font-weight: 600; }
+.mx-mid { align-self: center; }
+.mx-icon { display: block; width: 100%; max-width: 9rem; }
+.mx-icon svg { display: block; width: 100%; height: auto; }
+@media (max-width: 48rem) { .mx-row { grid-template-columns: minmax(0, 1fr); } .mx-row h3 { padding-block: 0.5rem 1rem; } }
 .mm-row { display: grid; grid-template-columns: minmax(0, 1fr) max(8rem, calc(739 * var(--s))); gap: 0 var(--gap); align-items: center; padding-block: var(--gap); border-bottom: 1px solid var(--line); }
 .mm-row h3 { font-size: max(2rem, calc(60 * var(--s))); line-height: 1.3; font-weight: 700; padding-block: max(1rem, calc(50.5 * var(--s))); }
 .mm-steps { border-top: 1px solid var(--line); }
@@ -1223,6 +1239,12 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
   /* All wording below is the researcher's own (not Microsoft's), except text that came from the Figma templates. Edit freely.
      layout: "pictures" (three headings with a picture), "side" (heading with example cards at the right), "spectrum" (same, with Permanent / Temporary / Situational columns), "strip" (one row of example cards).
      step2.items are the extra examples people can select. g points to a group (for the screen-reader label). */
+  var MX_ICON = '<path d="M4 50h22M18 42l8 8-8 8M116 50H94M102 42l-8 8 8 8"/><circle cx="60" cy="50" r="26"/><path d="M50 40l20 20M70 40L50 60"/>';
+  function mxIcon() {
+    var sp = h("span", { class: "mx-icon", "aria-hidden": "true" });
+    sp.innerHTML = '<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + MX_ICON + '</svg>';
+    return sp;
+  }
   var REF_START = "These examples are here to prompt your thinking. People and situations vary more than any list can cover. Talk to real people to find out what's missing.";
   var REF_NOTE = "This isn't a complete list. Your design may involve things that aren't listed here, so keep thinking beyond it.";
   var STEP_END = " Record them in any way that works for you. There are no wrong answers, and you can add more later.";
@@ -1231,7 +1253,11 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     "examples-mismatch": {
       layout: "pictures", exLabel: "Examples of Mismatch",
       need: "What you already have in mind of what you imagine possible mismatches can happen, and an open mind for other possible scenarios.",
-      groups: [{ name: "Human & Human", alt: "Human and Human" }, { name: "Human & Environment", alt: "Human and Environment" }, { name: "Human & Object", alt: "Human and Object" }],
+      groups: [
+        { name: "Human & Human", alt: "Human and Human", pair: ["Can\u2019t Type", "Can\u2019t Hear"] },
+        { name: "Human & Environment", alt: "Human and Environment", pics: ["Glare From Sun", "Cold Weather", "Windy"] },
+        { name: "Human & Object", alt: "Human and Object", pics: ["Left-Handed User", "Tall Shelf", "Narrow Door"] }
+      ],
       step1: { title: "What Are The Mismatches In Your Design?", text: "List the mismatches people might run into in your idea or design." + STEP_END },
       step2: {
         title: "Do You Consider The Following Mismatches Too?",
@@ -1352,17 +1378,44 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
   var noteSlot = null;  /* where the note goes on wide screens, set by renderCard */
   var refSync = null;   /* lets the note update the reference card on screen */
 
+  /* Drawings for the example tiles, by example name (files in the images folder). A name with no drawing keeps the grey placeholder. */
+  var PICS = {
+    "Bartender": "bartender.png",
+    "Interrupted Every Few Minutes": "interrupted-every-few-minutes.png",
+    "Learning The Language": "learning-the-language.png",
+    "Arm Injury": "arm-injury.png",
+    "Blind": "blind.png",
+    "Carrying Groceries": "carrying-groceries.png",
+    "Cataract": "cataract.png",
+    "Cold Weather": "cold-weather.png",
+    "Loud Concert": "loud-concert.png",
+    "Deaf": "deaf.png",
+    "Distracted Driver": "distracted-driver.png",
+    "Ear Infection": "ear-infection.png",
+    "Laryngitis": "laryngitis.png",
+    "Holding A Coffee Cup": "left-handed-holding-coffee.png",
+    "Left-Handed User": "left-handed-holding-coffee.png",
+    "Narrow Doorways": "narrow-doorway.png",
+    "Narrow Door": "narrow-doorway.png"
+  };
+  /* The picture square for an example: the drawing if there is one (decorative, since the name is written under it), otherwise the grey placeholder */
+  function tile(label, cls) {
+    var f = PICS[label];
+    return h("span", { class: (cls || "mm-tile") + (f ? " has-pic" : ""), "aria-hidden": "true" },
+      f ? h("img", { src: "images/" + f, alt: "", loading: "lazy", decoding: "async" }) : null);
+  }
+
   function exCard(label, type, mk) {
     if (mk) {
       return h("li", { class: "ex-card pick" }, h("label", { class: "mm" }, mk(label, type),
         h("span", { class: "ex-face" },
-          h("span", { class: "mm-tile", "aria-hidden": "true" }),
+          tile(label),
           h("span", { class: "mm-name" }, label, type ? h("span", { class: "sr" }, " (" + type + ")") : null),
           type ? h("small", { class: "ex-type", "aria-hidden": "true" }, type) : null,
           h("span", { class: "mm-check", "aria-hidden": "true" }, svg(CHECK, 18)))));
     }
     return h("li", { class: "ex-card" },
-      h("span", { class: "mm-tile", "aria-hidden": "true" }),
+      tile(label),
       h("span", { class: "mm-name" }, label, type ? h("span", { class: "sr" }, " (" + type + ")") : null),
       type ? h("small", { class: "ex-type", "aria-hidden": "true" }, type) : null);
   }
@@ -1381,7 +1434,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       picked.replaceChildren();
       arr.forEach(function (label) {
         var b = h("button", { type: "button", class: "mm-chip" },
-          h("span", { class: "mm-tile", "aria-hidden": "true" }),
+          tile(label),
           h("span", { class: "mm-name" }, label),
           h("span", { class: "mm-x", "aria-hidden": "true" }, svg(XMARK, 16)),
           h("span", { class: "sr" }, ". Remove from your list"));
@@ -1432,7 +1485,12 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     var exBody;
     if (cfg.layout === "pictures") {
       exBody = h("ul", { class: "mm-rows" }, cfg.groups.map(function (g) {
-        return h("li", { class: "mm-row" }, h("h3", null, g.name), h("span", { class: "mm-img", "aria-hidden": "true" }));
+        /* Three pictures per row; Human & Human shows two people meeting at a mismatch */
+        function pic(l) { return h("li", { class: "mx-pic" }, tile(l, "mx-tile"), h("span", { class: "mx-name" }, l)); }
+        var items = g.pair
+          ? [pic(g.pair[0]), h("li", { class: "mx-mid" }, mxIcon(), h("span", { class: "mx-name" }, "Mismatch")), pic(g.pair[1])]
+          : g.pics.map(pic);
+        return h("li", { class: "mm-row mx-row" }, h("h3", null, g.name), h("ul", { class: "mx-pics", "aria-label": g.alt + " examples" }, items));
       }));
     } else if (cfg.layout === "strip") {
       exBody = h("div", { class: "ex-strip" }, h("ul", { class: "ex-cards" }, cfg.strip.map(function (l) { return exCard(l, null, mkEx); })));
@@ -1463,7 +1521,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
         var alt = it.g != null && cfg.groups && cfg.groups[it.g] ? cfg.groups[it.g].alt : null;
         return h("li", null, h("label", { class: "mm" }, cb,
           h("span", { class: "mm-card" },
-            h("span", { class: "mm-tile", "aria-hidden": "true" }),
+            tile(it.t),
             h("span", { class: "mm-name" }, it.t, alt ? h("span", { class: "sr" }, " (" + alt + ")") : null),
             h("span", { class: "mm-check", "aria-hidden": "true" }, svg(CHECK, 18)))));
       }));
