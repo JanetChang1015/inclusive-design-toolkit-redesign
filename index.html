@@ -263,6 +263,8 @@ body.on-card footer { margin-top: max(4rem, calc(200 * var(--s))); }
 .refbtn { display: inline-flex; align-items: center; gap: 0.7rem; min-height: max(3rem, calc(66 * var(--s))); padding: 0.4rem 0.5rem 0.4rem max(0.75rem, calc(15 * var(--s))); background: var(--pill-bg); color: var(--pill-fg); border-radius: 999px; text-decoration: none; font-size: max(1rem, calc(20 * var(--s))); line-height: 1.3; font-weight: 400; }
 .ref-icon { display: inline-flex; flex: none; width: max(1.4rem, calc(33 * var(--s))); height: max(1.4rem, calc(33 * var(--s))); }
 .ref-icon svg { display: block; width: 100%; height: 100%; }
+.eyebrow .ref-icon svg, .name-row .ref-icon svg { width: 100%; height: 100%; }
+.name-row .ref-icon { align-self: flex-start; margin-top: calc((max(1.5rem, calc(40 * var(--s))) * 1.3 - max(1.4rem, calc(33 * var(--s)))) / 2); }
 .refbtn .ph-icon { background: #6b6b6b; transform: none; width: max(1rem, calc(22 * var(--s))); height: max(1rem, calc(22 * var(--s))); }
 .refbtn .circ { display: inline-flex; align-items: center; justify-content: center; width: max(2.25rem, calc(48 * var(--s))); height: max(2.25rem, calc(48 * var(--s))); border-radius: 50%; background: var(--bg); color: var(--fg); margin-left: 0.5rem; }
 .refbtn .circ svg { width: 50%; height: 50%; }
@@ -1056,7 +1058,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       var li = h("li", { class: "pt" },
         h("span", { class: "ph-img", "aria-hidden": "true" }),
         h("div", { class: "name-row" },
-          h("span", { class: "ph-icon", "aria-hidden": "true" }),
+          c.ref ? refIcon() : h("span", { class: "ph-icon", "aria-hidden": "true" }),
           h("h3", null, h("a", { href: "#card-" + id }, nameNode(c.name)))),
         c.ref ? h("p", { class: "kind" }, "Reference Card") : null,
         h("p", { class: "pt-sum" }, c.redesigned ? "Redesigned in this prototype." : c.summary),
@@ -1099,11 +1101,14 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
 
   function phIcon() { return h("span", { class: "ph-icon", "aria-hidden": "true" }); }
   /* Reference card icon on the reference buttons: ChatLines from Iconoir (iconoir.com, MIT licence), stroke width 3, 33 x 33 */
-  function refIcon() {
+  function iconoir(paths) {
     var sp = h("span", { class: "ref-icon", "aria-hidden": "true" });
-    sp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 10h8m-8 4h4m0 8c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.96 9.96 0 0 0 12 22"/></svg>';
+    sp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + paths + '</svg>';
     return sp;
   }
+  function refIcon() { return iconoir('<path d="M8 10h8m-8 4h4m0 8c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.96 9.96 0 0 0 12 22"/>'); }
+  /* Smile beside "Start Here" and "You Know What You Are Looking For": Emoji from Iconoir (MIT), stroke width 3, 33 x 33 */
+  function emojiIcon() { return iconoir('<path d="M8 15.5s1.5 2 4 2 4-2 4-2"/><path fill="currentColor" d="M15.5 9a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1ZM8.5 9a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1Z"/><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/>'); }
   /* A name with a slash (Temporary/Situational Limit) may wrap after the slash instead of spilling out of its box. */
   function nameNode(name) {
     var out = [];
@@ -2282,7 +2287,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
   }
   window.addEventListener("resize", function () { if (pathCheck && !cardView.hidden) pathCheck(); if (mmCheck && !cardView.hidden) mmCheck(); });
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-smile]"), function (n) { n.append(svg(ICON.smile, 18)); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-smile]"), function (n) { n.append(emojiIcon()); });
   ROUTES.forEach(buildRoute);
   buildPick();
   window.addEventListener("hashchange", function () {
