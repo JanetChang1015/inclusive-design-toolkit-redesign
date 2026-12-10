@@ -1187,7 +1187,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     ret.addEventListener("click", goBack);
 
     var top = h("div", { class: "cp-top" },
-      h("p", { class: "group" }, c.ref ? phIcon() : stageMark(c.stage), c.ref ? "Reference" : STAGES[c.stage].label),
+      h("p", { class: "group" }, c.ref ? chatIcon() : stageMark(c.stage), c.ref ? "Reference" : STAGES[c.stage].label),
       h("h1", { id: "card-title", tabindex: "-1" }, nameNode(c.name)));
     if (!c.ref) {
       top.append(h("p", { class: "meta" },
