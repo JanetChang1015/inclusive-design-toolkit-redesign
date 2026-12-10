@@ -777,8 +777,8 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       leave: "A list of who might be left out, then solution ideas.",
       people: "Not Needed",
       steps: [
-        { id: "persona-spectrum-ref", sub: "Reference Card" },
-        { id: "examples-mismatch", sub: "Reference Card" },
+        { id: "persona-spectrum-ref", sub: "Reference" },
+        { id: "examples-mismatch", sub: "Reference" },
         { id: "mismatch-1", also: "mismatch-2", label: "Mismatch To Solution I & II" },
         { id: "evaluate-tech" },
         { id: "design-micro" },
@@ -790,7 +790,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       leave: "Ideas for your top three problems, and one interaction laid out in context.",
       people: "Not Needed",
       steps: [
-        { id: "examples-mismatch", sub: "Reference Card" },
+        { id: "examples-mismatch", sub: "Reference" },
         { id: "mismatch-1", also: "mismatch-2", label: "Mismatch To Solution I & II" },
         { id: "evaluate-tech" },
         { id: "design-micro" },
@@ -1060,7 +1060,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
         h("div", { class: "name-row" },
           c.ref ? chatIcon() : stageMark(c.stage),
           h("h3", null, h("a", { href: "#card-" + id }, nameNode(c.name)))),
-        c.ref ? h("p", { class: "kind" }, "Reference Card") : null,
+        h("p", { class: "kind" }, c.ref ? "Reference" : STAGES[c.stage].label),
         h("p", { class: "pt-sum" }, c.redesigned ? "Redesigned in this prototype." : c.summary),
         h("span", { class: "pt-go", "aria-hidden": "true" }, c.ref ? "Read The Card" : "Start Activity", box()));
       ul.append(li);
@@ -1100,13 +1100,13 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
   var LONG = '<svg viewBox="0 0 190 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="none"><path d="M3 12h182M172 3l13 9-13 9"/></svg>';
 
   function phIcon() { return h("span", { class: "ph-icon", "aria-hidden": "true" }); }
-  /* Reference card icon on the reference buttons: ChatLines from Iconoir (iconoir.com, MIT licence), stroke width 3, 33 x 33 */
+  /* Reference card icon on the reference buttons: ChatLines from Iconoir (iconoir.com, MIT licence), stroke width 2.2, 33 x 33 */
   function iconoir(paths, sw) {
     var sp = h("span", { class: "ref-icon", "aria-hidden": "true" });
     sp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 3) + '" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + paths + '</svg>';
     return sp;
   }
-  function chatIcon() { return iconoir('<path d="M8 10h8m-8 4h4m0 8c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.96 9.96 0 0 0 12 22"/>'); }
+  function chatIcon() { return iconoir('<path d="M8 10h8m-8 4h4m0 8c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.96 9.96 0 0 0 12 22"/>', 2.2); }
   /* Stage icons, from Iconoir (MIT), stroke width 2.2, 33 x 33. A stage without one keeps the grey square. */
   var STAGE_ICONS = {
     orient: '<path d="M10.586 10.586L16.95 7.05l-3.536 6.364L7.05 16.95z"/><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10"/>', /* Compass */
@@ -1165,7 +1165,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
   }
 
   function reference(c) {
-    return h("div", { class: "blk" }, h("h2", null, "Reference Card"), h("p", null, c.summary));
+    return h("div", { class: "blk" }, h("h2", null, "Reference"), h("p", null, c.summary));
   }
 
   function refButtons(ids, routeId) {
@@ -1187,7 +1187,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     ret.addEventListener("click", goBack);
 
     var top = h("div", { class: "cp-top" },
-      h("p", { class: "group" }, c.ref ? phIcon() : stageMark(c.stage), c.ref ? "Reference Card" : STAGES[c.stage].label),
+      h("p", { class: "group" }, c.ref ? phIcon() : stageMark(c.stage), c.ref ? "Reference" : STAGES[c.stage].label),
       h("h1", { id: "card-title", tabindex: "-1" }, nameNode(c.name)));
     if (!c.ref) {
       top.append(h("p", { class: "meta" },
@@ -1197,7 +1197,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     } else {
       /* Reference cards show the kind and a time, with no group item */
       top.append(h("p", { class: "meta" },
-        h("span", null, "Reference Card"),
+        h("span", null, "Reference"),
         h("span", null, meta.time || "Time Not Stated")));
     }
 
