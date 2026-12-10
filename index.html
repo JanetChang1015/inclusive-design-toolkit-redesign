@@ -1619,7 +1619,9 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
         h("span", { class: "mm-pill" }, "Step 2"),
         h("div", { class: "mm-st" }, h("h3", null, s2.title), h("p", null, s2.text))));
 
-      var cards = h("ul", { class: "mm-cards" }, s2.items.map(function (it) {
+      /* Examples that already have a drawing come first, so people see pictures before grey placeholders. Order is otherwise kept. */
+      var s2Items = s2.items.filter(function (it) { return PICS[it.t]; }).concat(s2.items.filter(function (it) { return !PICS[it.t]; }));
+      var cards = h("ul", { class: "mm-cards" }, s2Items.map(function (it) {
         var cb = makeBox(it.t);
         var alt = it.g != null && cfg.groups && cfg.groups[it.g] ? cfg.groups[it.g].alt : null;
         return h("li", null, h("label", { class: "mm" }, cb,
