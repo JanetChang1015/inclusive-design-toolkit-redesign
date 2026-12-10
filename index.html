@@ -37,8 +37,8 @@
   --font-display: var(--font-body);
   --font-hand: "Figma Hand", "Caveat Brush", "Segoe Print", cursive;
   --step-bg: #ffffff;
-  --tips-bg: #6b6b6b;
-  --tips-fg: #ffffff;
+  --tips-bg: #ffd698;
+  --tips-fg: #111111;
   --pill-bg: #c0c0c0;
   --pill-fg: #111111;
 }
@@ -71,8 +71,8 @@
     --st-iterate: #62bb85;
     --st-optimize: #e8808c;
     --step-bg: #26231a;
-    --tips-bg: #4a463b;
-    --tips-fg: #f6f2e7;
+    --tips-bg: #ffd698;
+    --tips-fg: #111111;
     --pill-bg: #3a372e;
     --pill-fg: #f6f2e7;
     color-scheme: dark;
@@ -106,8 +106,8 @@
   --st-iterate: #62bb85;
   --st-optimize: #e8808c;
   --step-bg: #26231a;
-  --tips-bg: #4a463b;
-  --tips-fg: #f6f2e7;
+  --tips-bg: #ffd698;
+  --tips-fg: #111111;
   --pill-bg: #3a372e;
   --pill-fg: #f6f2e7;
   color-scheme: dark;
@@ -266,9 +266,13 @@ body.on-card footer { margin-top: max(4rem, calc(200 * var(--s))); }
 .eyebrow .ref-icon svg, .name-row .ref-icon svg { width: 100%; height: 100%; }
 .name-row .ref-icon { align-self: flex-start; margin-top: calc((max(1.5rem, calc(40 * var(--s))) * 1.3 - max(1.4rem, calc(33 * var(--s)))) / 2); }
 .refbtn .ph-icon { background: #6b6b6b; transform: none; width: max(1rem, calc(22 * var(--s))); height: max(1rem, calc(22 * var(--s))); }
-.refbtn .circ { display: inline-flex; align-items: center; justify-content: center; width: max(2.25rem, calc(48 * var(--s))); height: max(2.25rem, calc(48 * var(--s))); border-radius: 50%; background: var(--bg); color: var(--fg); margin-left: 0.5rem; }
+.refbtn .circ { display: inline-flex; align-items: center; justify-content: center; width: max(2.25rem, calc(48 * var(--s))); height: max(2.25rem, calc(48 * var(--s))); border-radius: 50%; background: #111111; color: #ffd059; margin-left: 0.5rem; }
 .refbtn .circ svg { width: 50%; height: 50%; }
-.refbtn:hover .circ { background: var(--fg); color: var(--bg); }
+.refbtn:hover .circ { background: #000000; color: #ffffff; }
+/* Reference buttons: yellow pill with a hand-drawn black outline (same squiggle as the note box) */
+.refs .refbtn { position: relative; isolation: isolate; background: transparent; color: #111111; }
+.refs .refbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #ffd059; border: 3px solid #111111; border-radius: 999px; filter: url(#note-squiggle); }
+.refs .refbtn:hover::before { background: #ffc61f; }
 /* FigJam group board: main page block and the Materials link on group activities */
 .group-board { margin-top: max(2.5rem, calc(80 * var(--s))); padding: max(1.25rem, calc(32 * var(--s))) max(1.25rem, calc(39 * var(--s))); border: 2px solid var(--rule); border-radius: 20px; display: grid; gap: 1.25rem max(2rem, calc(60 * var(--s))); align-items: center; }
 .group-board h2 { font-size: max(1.2rem, calc(28 * var(--s))); line-height: 1.25; margin-bottom: 0.5rem; }
@@ -309,8 +313,8 @@ body.on-card footer { margin-top: max(4rem, calc(200 * var(--s))); }
 .pc:hover .tile { background: var(--line); }
 .pc:focus-visible { outline-offset: 4px; }
 .path-end { font-weight: 500; }
-.change { display: inline-flex; align-items: center; gap: 0.75rem; justify-self: start; min-height: 2.75rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--fg); font-size: max(1rem, calc(20 * var(--s))); line-height: 1.3; font-weight: 600; text-decoration: none; margin-top: 0.75rem; }
-.change .circ { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--go-bg); color: var(--go-fg); }
+.change { display: inline-flex; align-items: center; gap: 0.75rem; justify-self: start; min-height: 2.75rem; padding-bottom: 0.6rem; border-bottom: 2px solid #fdaf42; font-size: max(1rem, calc(20 * var(--s))); line-height: 1.3; font-weight: 600; text-decoration: none; margin-top: 0.75rem; }
+.change .circ { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #111111; color: #ffffff; }
 .change .circ svg { width: 60%; height: 60%; }
 @media (max-width: 47.99rem) {
   .path-scroll { display: block; overflow: visible; }
