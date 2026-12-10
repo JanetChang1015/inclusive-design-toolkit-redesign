@@ -1058,7 +1058,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       var li = h("li", { class: "pt" },
         h("span", { class: "ph-img", "aria-hidden": "true" }),
         h("div", { class: "name-row" },
-          c.ref ? refIcon() : h("span", { class: "ph-icon", "aria-hidden": "true" }),
+          c.ref ? chatIcon() : c.stage === "ideate" ? sparkIcon() : h("span", { class: "ph-icon", "aria-hidden": "true" }),
           h("h3", null, h("a", { href: "#card-" + id }, nameNode(c.name)))),
         c.ref ? h("p", { class: "kind" }, "Reference Card") : null,
         h("p", { class: "pt-sum" }, c.redesigned ? "Redesigned in this prototype." : c.summary),
@@ -1106,7 +1106,9 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     sp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 3) + '" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + paths + '</svg>';
     return sp;
   }
-  function refIcon() { return iconoir('<path d="M8 10h8m-8 4h4m0 8c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.96 9.96 0 0 0 12 22"/>'); }
+  function chatIcon() { return iconoir('<path d="M8 10h8m-8 4h4m0 8c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.96 9.96 0 0 0 12 22"/>'); }
+  /* Ideate cards: Spark from Iconoir (MIT), stroke width 2.2, 33 x 33 */
+  function sparkIcon() { return iconoir('<path d="M3 12c6.268 0 9-2.637 9-9c0 6.363 2.713 9 9 9c-6.287 0-9 2.713-9 9c0-6.287-2.732-9-9-9Z"/>', 2.2); }
   /* Smile beside "Start Here" and "You Know What You Are Looking For": Emoji from Iconoir (MIT), stroke width 2.2, 33 x 33 */
   function emojiIcon() { return iconoir('<path d="M8 15.5s1.5 2 4 2 4-2 4-2"/><path fill="currentColor" d="M15.5 9a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1ZM8.5 9a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1Z"/><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/>', 2.2); }
   /* A name with a slash (Temporary/Situational Limit) may wrap after the slash instead of spilling out of its box. */
@@ -1161,7 +1163,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
 
   function refButtons(ids, routeId) {
     return h("div", { class: "refs" }, ids.map(function (rid) {
-      return h("a", { class: "refbtn", href: hashFor(rid) }, refIcon(), nameNode(CARDS[rid].name), h("span", { class: "sr" }, " (reference card)"),
+      return h("a", { class: "refbtn", href: hashFor(rid) }, chatIcon(), nameNode(CARDS[rid].name), h("span", { class: "sr" }, " (reference card)"),
         h("span", { class: "circ", "aria-hidden": "true" }, svg(ARROW_R, 20)));
     }));
   }
@@ -1178,7 +1180,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     ret.addEventListener("click", goBack);
 
     var top = h("div", { class: "cp-top" },
-      h("p", { class: "group" }, phIcon(), c.ref ? "Reference Card" : STAGES[c.stage].label),
+      h("p", { class: "group" }, c.stage === "ideate" && !c.ref ? sparkIcon() : phIcon(), c.ref ? "Reference Card" : STAGES[c.stage].label),
       h("h1", { id: "card-title", tabindex: "-1" }, nameNode(c.name)));
     if (!c.ref) {
       top.append(h("p", { class: "meta" },
