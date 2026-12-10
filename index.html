@@ -1101,14 +1101,14 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
 
   function phIcon() { return h("span", { class: "ph-icon", "aria-hidden": "true" }); }
   /* Reference card icon on the reference buttons: ChatLines from Iconoir (iconoir.com, MIT licence), stroke width 3, 33 x 33 */
-  function iconoir(paths) {
+  function iconoir(paths, sw) {
     var sp = h("span", { class: "ref-icon", "aria-hidden": "true" });
-    sp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + paths + '</svg>';
+    sp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 3) + '" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + paths + '</svg>';
     return sp;
   }
   function refIcon() { return iconoir('<path d="M8 10h8m-8 4h4m0 8c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.96 9.96 0 0 0 12 22"/>'); }
-  /* Smile beside "Start Here" and "You Know What You Are Looking For": Emoji from Iconoir (MIT), stroke width 3, 33 x 33 */
-  function emojiIcon() { return iconoir('<path d="M8 15.5s1.5 2 4 2 4-2 4-2"/><path fill="currentColor" d="M15.5 9a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1ZM8.5 9a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1Z"/><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/>'); }
+  /* Smile beside "Start Here" and "You Know What You Are Looking For": Emoji from Iconoir (MIT), stroke width 2.2, 33 x 33 */
+  function emojiIcon() { return iconoir('<path d="M8 15.5s1.5 2 4 2 4-2 4-2"/><path fill="currentColor" d="M15.5 9a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1ZM8.5 9a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1Z"/><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/>', 2.2); }
   /* A name with a slash (Temporary/Situational Limit) may wrap after the slash instead of spilling out of its box. */
   function nameNode(name) {
     var out = [];
