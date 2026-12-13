@@ -217,6 +217,7 @@ svg { display: block; flex: none; }
 .pt:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
 .ph-img { aspect-ratio: 3 / 1; background: var(--ph); border-radius: 8px; margin-bottom: 0.9rem; }
 .name-row { display: flex; gap: 0.6rem; align-items: baseline; }
+.meta .people-icon { width: max(1.1rem, calc(30 * var(--s))); height: max(1.1rem, calc(30 * var(--s))); }
 .ph-icon { width: max(1.1rem, calc(30 * var(--s))); height: max(1.1rem, calc(30 * var(--s))); background: var(--ph); flex: none; transform: translateY(0.1rem); }
 .pt h3 { font-size: max(1.5rem, calc(40 * var(--s))); line-height: 1.3; font-weight: 700; }
 .pt h3 a { text-decoration: none; }
@@ -1113,6 +1114,15 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
   var LONG = '<svg viewBox="0 0 190 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="none"><path d="M3 12h182M172 3l13 9-13 9"/></svg>';
 
   function phIcon() { return h("span", { class: "ph-icon", "aria-hidden": "true" }); }
+  /* People icon on activity cards, from Iconoir (MIT), stroke width 2.2: User when no one else is needed, Group otherwise */
+  function peopleIcon(people) {
+    var solo = /^(works solo|not needed)$/i.test(people || "");
+    var i = iconoir(solo
+      ? '<path d="M5 20v-1a7 7 0 0 1 7-7v0a7 7 0 0 1 7 7v1m-7-8a4 4 0 1 0 0-8a4 4 0 0 0 0 8"/>'
+      : '<path d="M1 20v-1a7 7 0 0 1 7-7v0a7 7 0 0 1 7 7v1"/><path d="M13 14v0a5 5 0 0 1 5-5v0a5 5 0 0 1 5 5v.5"/><path d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8m10-3a3 3 0 1 0 0-6a3 3 0 0 0 0 6"/>', 2.2);
+    i.classList.add("people-icon");
+    return i;
+  }
   /* Reference card icon on the reference buttons: ChatLines from Iconoir (iconoir.com, MIT licence), stroke width 2.2, 33 x 33 */
   function iconoir(paths, sw) {
     var sp = h("span", { class: "ref-icon", "aria-hidden": "true" });
@@ -1209,7 +1219,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       top.append(h("p", { class: "meta" },
         h("span", null, "Activity"),
         h("span", null, meta.time || "Time Not Stated"),
-        h("span", null, phIcon(), h("span", { class: "sr" }, "Other people: "), meta.people || "Not Stated")));
+        h("span", null, peopleIcon(meta.people), h("span", { class: "sr" }, "Other people: "), meta.people || "Not Stated")));
     } else {
       /* Reference cards show the kind and a time, with no group item */
       top.append(h("p", { class: "meta" },
