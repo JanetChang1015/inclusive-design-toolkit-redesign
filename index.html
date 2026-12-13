@@ -303,6 +303,7 @@ body.on-card footer { margin-top: max(4rem, calc(200 * var(--s))); }
 .path-scroll, .path-cards { scrollbar-width: none; }
 .path-scroll::-webkit-scrollbar, .path-cards::-webkit-scrollbar { display: none; }
 .scroll-hint svg { width: max(4rem, calc(190 * var(--s))); height: 1.5rem; color: var(--ph); }
+.scroll-hint.hint-cards svg { color: #c18530; }
 .path-scroll { display: flex; align-items: stretch; overflow-x: auto; scroll-padding-inline-start: calc(var(--panel-w) + 2rem); padding-bottom: 0.75rem; }
 .path-panel { position: sticky; left: 0; z-index: 2; flex: none; width: calc(var(--panel-w) + max(1rem, calc(40 * var(--s)))); padding-right: max(1rem, calc(40 * var(--s))); background: var(--bg); }
 .path-panel h2 { font-size: var(--t-body); line-height: 1.3; font-weight: 700; margin: 0 0 0.75rem; }
@@ -317,6 +318,8 @@ body.on-card footer { margin-top: max(4rem, calc(200 * var(--s))); }
 .change { display: inline-flex; align-items: center; gap: 0.75rem; justify-self: start; min-height: 2.75rem; padding-bottom: 0.6rem; border-bottom: 2px solid #fdaf42; font-size: max(1rem, calc(20 * var(--s))); line-height: 1.3; font-weight: 600; text-decoration: none; margin-top: 0.75rem; }
 .change .circ { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #111111; color: #ffffff; }
 .change .circ svg { width: 60%; height: 60%; }
+.change.figjam { border-bottom-color: #c18530; }
+.change.figjam .circ { background: #c18530; }
 @media (max-width: 47.99rem) {
   .path-scroll { display: block; overflow: visible; }
   .path-panel { position: static; width: auto; padding: 0 0 1rem; }
@@ -559,7 +562,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
           <p>Keep one shared record for your team on our FigJam board. Any shared document or one shared screen works too, so choose whatever everyone on your team can use comfortably.</p>
         </div>
         <div class="gb-act">
-          <a class="change" href="https://www.figma.com/board/mu26HeIoRfcoDpMtlopjiV/Microsoft-Inclusive-Design-Toolkit?node-id=577-168&amp;t=Eo5zVcUaHV6GAeHo-1" target="_blank" rel="noopener">Open FigJam Template<span class="sr"> (opens in a new tab)</span><span class="circ" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="change figjam" href="https://www.figma.com/board/mu26HeIoRfcoDpMtlopjiV/Microsoft-Inclusive-Design-Toolkit?node-id=577-168&amp;t=Eo5zVcUaHV6GAeHo-1" target="_blank" rel="noopener">Open FigJam Template<span class="sr"> (opens in a new tab)</span><span class="circ" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           <p class="gb-copy">Make your own copy first: in FigJam, choose Duplicate to your drafts.</p>
         </div>
       </section>
@@ -1234,7 +1237,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       if (/group/i.test(meta.people || "")) left.append(h("div", { class: "blk" },
         h("h2", { class: "sec-h" }, "Working As A Group?"),
         h("p", null, "Use our ready-made FigJam template to work through this activity together. Make your own copy first: in FigJam, choose Duplicate to your drafts."),
-        h("a", { class: "change", href: FIGJAM, target: "_blank", rel: "noopener" }, "Open FigJam Template", h("span", { class: "sr" }, " (opens in a new tab)"),
+        h("a", { class: "change figjam", href: FIGJAM, target: "_blank", rel: "noopener" }, "Open FigJam Template", h("span", { class: "sr" }, " (opens in a new tab)"),
           h("span", { class: "circ", "aria-hidden": "true" }, svg(ARROW_R, 18)))));
       var ol = h("ol", { class: "steps-ol" });
       d.steps.forEach(function (st) {
@@ -1692,7 +1695,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
             h("span", { class: "mm-check", "aria-hidden": "true" }, svg(CHECK, 18)))));
       }));
       var scroller = h("div", { class: "mm-scroll" }, cards);
-      var hint = h("button", { type: "button", class: "scroll-hint" }, "Scroll For More Cards");
+      var hint = h("button", { type: "button", class: "scroll-hint hint-cards" }, "Scroll For More Cards");
       hint.insertAdjacentHTML("beforeend", LONG);
       hint.hidden = true;
       hint.addEventListener("click", function () {
