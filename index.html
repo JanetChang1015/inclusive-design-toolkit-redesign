@@ -209,6 +209,8 @@ svg { display: block; flex: none; }
 /* Pick grid: radius 20, same padding, title 40/52 bold, 20 apart */
 .pick { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
 @media (min-width: 40rem) { .pick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Every row of the main list as tall as the tallest card, so rows line up */
+@media (min-width: 40rem) { #pick { grid-auto-rows: 1fr; } }
 @media (min-width: 60rem) { .pick { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .pt { position: relative; display: flex; flex-direction: column; gap: 0; padding: var(--pad-v) var(--pad-h); border: 2px solid var(--line); border-radius: 20px; background: transparent; font-size: var(--t-body); }
 .pt:hover { border-color: var(--fg); }
