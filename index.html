@@ -776,7 +776,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
         { choose: [{ id: "interaction-diary", sub: "Field Study" }, { id: "persona-spectrum", sub: "User Interview" }], hint: "Pick one. If you can talk with someone who has a permanent limitation, choose Persona Spectrum. If you can't, choose Interaction Diary." },
         { id: "persona-network" },
         { id: "mismatch-1", also: "mismatch-2", label: "Mismatch To Solution I & II" }
-      ], rest: ["evaluate-tech", "design-micro", "lofi-prototype", "simulations", "context-match", "situational"], more: 6, start: "computer-trust" },
+      ], rest: ["evaluate-tech", "design-micro", "lofi-prototype", "context-match", "situational"], more: 5, start: "computer-trust" },
     { id: "users", color: "c-users", title: "I Have Users In Mind",
       desc: "You have an idea of who you're designing for, rough or clear, but you haven't looked for problems yet. Start here to find out who might be left out.",
       need: "Your problem and a list of the people you're designing for, from research or a brief.",
@@ -789,7 +789,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
         { id: "evaluate-tech" },
         { id: "design-micro" },
         { id: "lofi-prototype", sub: "Prototyping" }
-      ], rest: ["simulations", "context-match", "situational"], more: 3, start: "persona-spectrum-ref" },
+      ], rest: ["context-match", "situational"], more: 2, start: "persona-spectrum-ref" },
     { id: "brain", color: "c-brain", title: "I'm Ready To Find Solutions",
       desc: "You've already found problems people run into, from research or testing. Start here to turn them into ideas that include everyone.",
       need: "Your problem, who it's for, and what success looks like.",
@@ -801,7 +801,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
         { id: "evaluate-tech" },
         { id: "design-micro" },
         { id: "lofi-prototype", sub: "Prototyping" }
-      ], rest: ["simulations", "context-match", "situational"], more: 3, start: "examples-mismatch" },
+      ], rest: ["context-match", "situational"], more: 2, start: "examples-mismatch" },
     { id: "design", color: "c-design", title: "I Have A Design",
       desc: "You have a design, concept, or interactive prototype. You want to check how well it works for people with different abilities.",
       need: "A design, concept, or interactive prototype. For the testing step, a few people who can try it.",
@@ -810,7 +810,6 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       steps: [
         { id: "design-micro" },
         { id: "lofi-prototype", sub: "Prototyping" },
-        { id: "simulations" },
         { id: "context-match" }
       ], rest: ["situational"], more: 1, start: "design-micro" },
     { id: "live", color: "c-live", title: "It's Already Live",
