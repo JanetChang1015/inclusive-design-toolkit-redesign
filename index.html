@@ -216,6 +216,8 @@ svg { display: block; flex: none; }
 .pt:hover { border-color: var(--fg); }
 .pt:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
 .ph-img { aspect-ratio: 3 / 1; background: var(--ph); border-radius: 8px; margin-bottom: 0.9rem; }
+.ph-img.has-thumb { display: block; overflow: hidden; }
+.ph-img.has-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .name-row { display: flex; gap: 0.6rem; align-items: baseline; }
 .meta .people-icon { width: max(1.1rem, calc(30 * var(--s))); height: max(1.1rem, calc(30 * var(--s))); }
 .ph-icon { width: max(1.1rem, calc(30 * var(--s))); height: max(1.1rem, calc(30 * var(--s))); background: var(--ph); flex: none; transform: translateY(0.1rem); }
@@ -1067,12 +1069,22 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
   }
 
   /* ---------- Home: all cards ---------- */
+  /* Thumbnails for the main list. Cards not listed keep the grey box. bg = the drawing's own background colour, so the empty sides blend in */
+  var THUMBS = {
+    "computer-trust": { src: "images/thumb-computer-trust.jpg", bg: "#fdf6a7" }
+  };
+  function thumb(id) {
+    var t = THUMBS[id];
+    if (!t) return h("span", { class: "ph-img", "aria-hidden": "true" });
+    return h("span", { class: "ph-img has-thumb", "aria-hidden": "true", style: "background:" + t.bg },
+      h("img", { src: t.src, alt: "", loading: "lazy", decoding: "async" }));
+  }
   function buildPick() {
     var ul = document.getElementById("pick");
     Object.keys(CARDS).forEach(function (id) {
       var c = CARDS[id];
       var li = h("li", { class: "pt" },
-        h("span", { class: "ph-img", "aria-hidden": "true" }),
+        thumb(id),
         h("div", { class: "name-row" },
           attrIcon(c),
           h("h3", null, h("a", { href: "#card-" + id }, nameNode(c.name)))),
