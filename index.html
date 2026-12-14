@@ -322,6 +322,8 @@ body.on-card footer { margin-top: max(4rem, calc(200 * var(--s))); }
 .path-cards { display: flex; align-items: flex-start; gap: max(1rem, calc(60 * var(--s))); }
 .pc { display: grid; gap: 0.6rem; width: max(8.5rem, calc(197 * var(--s))); text-align: center; text-decoration: none; font-size: var(--t-body); line-height: 1.3; font-weight: 700; }
 .pc .tile { aspect-ratio: 1 / 1; background: var(--ph); border-radius: 20px; }
+.pc .tile.has-thumb { display: block; overflow: hidden; }
+.pc .tile.has-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 8%; box-sizing: border-box; }
 .pc small { display: block; font-size: max(1rem, calc(18 * var(--s))); font-weight: 400; color: var(--muted); }
 .pc:hover .tile { background: var(--line); }
 .pc:focus-visible { outline-offset: 4px; }
@@ -1098,6 +1100,13 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     return h("span", { class: "ph-img has-thumb", "aria-hidden": "true", style: "background:" + t.bg },
       h("img", { src: t.src, alt: "", loading: "lazy", decoding: "async" }));
   }
+  /* Square tile on path pages: the whole drawing fits inside, and the rest of the square takes the drawing's background colour */
+  function pathTile(id) {
+    var t = THUMBS[id];
+    if (!t) return h("span", { class: "tile", "aria-hidden": "true" });
+    return h("span", { class: "tile has-thumb", "aria-hidden": "true", style: "background:" + t.bg },
+      h("img", { src: t.src, alt: "", loading: "lazy", decoding: "async" }));
+  }
   function buildPick() {
     var ul = document.getElementById("pick");
     Object.keys(CARDS).forEach(function (id) {
@@ -1780,7 +1789,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     var list = h("ul", { class: "path-cards" }, rest.map(function (it) {
       var c = CARDS[it.id];
       return h("li", null, h("a", { class: "pc", href: hashFor(it.id, routeId) },
-        h("span", { class: "tile", "aria-hidden": "true" }),
+        pathTile(it.id),
         h("span", null, it.label || nameNode(c.name), it.sub ? h("small", null, it.sub) : null),
         it.choose ? h("span", { class: "sr" }, " (choose one of the two activities listed together)") : null));
     }));
