@@ -1275,10 +1275,20 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
     var left = h("div", { class: "left" }), right = h("div", { class: "right" }), bottom = h("div", { class: "bottom" });
     var cols = h("div", { class: "cols" }, left, right, bottom);
 
+    /* "Working As A Group?" block with the FigJam template link. what = "activity" or "card" */
+    function groupBlk(what) {
+      return h("div", { class: "blk" },
+        h("h2", { class: "sec-h" }, "Working As A Group?"),
+        h("p", null, "Use our ready-made FigJam template to work through this " + what + " together. Make your own copy first: in FigJam, choose Duplicate to your drafts."),
+        h("a", { class: "change figjam", href: FIGJAM, target: "_blank", rel: "noopener" }, "Open FigJam Template", h("span", { class: "sr" }, " (opens in a new tab)"),
+          h("span", { class: "circ", "aria-hidden": "true" }, svg(ARROW_R, 18))));
+    }
     if (REFS[id]) {
       var rc = REFS[id];
       left.append(h("div", { class: "blk" }, h("h2", { class: "sec-h" }, "Purpose"), h("p", null, rc.purpose || c.summary)));
       left.append(h("div", { class: "blk" }, h("h2", { class: "sec-h" }, "You Will Need"), h("p", null, rc.need)));
+      /* Same place as on activity cards: right after You Will Need */
+      left.append(groupBlk("card"));
       right.append(h("div", { class: "blk mat" }, h("h2", { class: "sec-h" }, "Materials"), h("p", null, "Note-taking supplies.")));
       bottom.append(h("div", { class: "blk" }, h("h2", null, "A Starting Point, Not A Full List"), h("p", null, REF_START)));
     } else if (c.ref) {
@@ -1292,11 +1302,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       var needText = d.need || c.need;
       if (needText) left.append(h("div", { class: "blk" }, h("h2", { class: "sec-h" }, "You Will Need"), h("p", null, needText)));
       /* Group activities: the FigJam template, right after You Will Need */
-      if (/group/i.test(meta.people || "")) left.append(h("div", { class: "blk" },
-        h("h2", { class: "sec-h" }, "Working As A Group?"),
-        h("p", null, "Use our ready-made FigJam template to work through this activity together. Make your own copy first: in FigJam, choose Duplicate to your drafts."),
-        h("a", { class: "change figjam", href: FIGJAM, target: "_blank", rel: "noopener" }, "Open FigJam Template", h("span", { class: "sr" }, " (opens in a new tab)"),
-          h("span", { class: "circ", "aria-hidden": "true" }, svg(ARROW_R, 18)))));
+      if (/group/i.test(meta.people || "")) left.append(groupBlk("activity"));
       var ol = h("ol", { class: "steps-ol" });
       d.steps.forEach(function (st) {
         var li = h("li", null, richText(st.t, routeId));
