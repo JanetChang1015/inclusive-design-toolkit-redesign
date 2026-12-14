@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Inclusive Design Pathfinder</title>
+<title>Paths To Inclusive Design</title>
+<link rel="icon" type="image/png" href="images/favicon-64.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Caveat+Brush&display=swap">
@@ -302,7 +304,7 @@ body.on-card footer { margin-top: max(4rem, calc(200 * var(--s))); }
 .source { margin-top: max(1.5rem, calc(40 * var(--s))); font-size: max(1rem, calc(18 * var(--s))); line-height: 1.4; color: var(--muted); }
 .site-head { height: max(4.5rem, calc(100 * var(--s))); display: flex; align-items: center; }
 .site-link { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; text-decoration: none; font-size: var(--t-body); line-height: 1.3; font-weight: 700; border-radius: 6px; }
-.site-icon { width: max(1.75rem, calc(44 * var(--s))); height: max(1.75rem, calc(44 * var(--s))); background: var(--ph); border-radius: 8px; flex: none; }
+.site-icon { width: max(1.75rem, calc(44 * var(--s))); height: max(1.75rem, calc(44 * var(--s))); object-fit: contain; flex: none; }
 .notice { border-left: 4px solid var(--fg); padding: 0.75rem 1rem; font-size: var(--t-body); line-height: 1.3; font-weight: 500; background: var(--step-bg); border-radius: 0 12px 12px 0; }
 .notice a { font-weight: 700; }
 
@@ -546,7 +548,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="site-head">
-    <a class="site-link" href="#"><span class="site-icon" aria-hidden="true"></span><span>Website Title</span></a>
+    <a class="site-link" href="#"><img class="site-icon" src="images/site-icon.png" alt="" width="44" height="44"><span>Paths To Inclusive Design</span></a>
   </header>
   <main id="main">
     <div id="home">
@@ -2410,7 +2412,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       document.body.classList.add("on-card");
       window.scrollTo(0, 0);
       document.getElementById("card-title").focus();
-      document.title = CARDS[m[1]].name + " | Inclusive Design Pathfinder";
+      document.title = CARDS[m[1]].name + " | Paths To Inclusive Design";
       noteMount(m[1]);
       if (pathCheck) pathCheck();
       if (mmCheck) mmCheck();
@@ -2418,7 +2420,7 @@ body.note-bar { padding-bottom: calc(var(--bar-h, 5rem) + 1.75rem); }
       cardView.hidden = true; home.hidden = false;
       document.body.classList.remove("on-card");
       noteUnmount();
-      document.title = "Inclusive Design Pathfinder";
+      document.title = "Paths To Inclusive Design";
       if (fromEvent) {
         window.scrollTo(0, 0);
         document.getElementById("home-title").focus();
